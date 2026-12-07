@@ -1,1122 +1,669 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <meta name="description" content="Portfolio de Zakaria Boulgarne - Étudiant en BTS SIO option SISR">
-    <meta name="author" content="Zakaria Boulgarne">
-
-    <title>Zakaria Boulgarne | Portfolio</title>
-
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-
-    <!-- Font Awesome -->
-    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
-            crossorigin="anonymous"></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@300;400;600;700;800;900&display=swap"
-          rel="stylesheet">
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <!-- CSS -->
-    <link href="css/styles.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Zakaria Boulgarne — Étudiant BTS SIO SISR, administration systèmes & réseaux, cybersécurité.">
+  <meta name="author" content="Zakaria Boulgarne">
+  <title>Zakaria Boulgarne | Portfolio</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+  <link href="css/styles.css" rel="stylesheet">
 </head>
-
 <body id="page-top">
 
-<!-- ================= NAVIGATION ================= -->
-
-<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
-    <div class="container px-4 px-lg-5">
-
-        <a class="navbar-brand" href="#page-top">
-            zakaria_boulgarne
-        </a>
-
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarResponsive"
-                aria-controls="navbarResponsive"
-                aria-expanded="false"
-                aria-label="Menu">
-
-            Menu <i class="fas fa-bars"></i>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-
-            <ul class="navbar-nav ms-auto">
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#cv">CV</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#profil">Profil</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#formation">Formation</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#competences">Compétences</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#experiences">Expériences</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#contact">Contact</a>
-                </li>
-
-            </ul>
-        </div>
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a class="nav__logo" href="#page-top">ZB<span class="nav__logo-dot">.</span></a>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#about"><span class="fr">Profil</span><span class="en">About</span></a></li>
+      <li><a href="#skills"><span class="fr">Compétences</span><span class="en">Skills</span></a></li>
+      <li><a href="#experience"><span class="fr">Expériences</span><span class="en">Experience</span></a></li>
+      <li><a href="#education"><span class="fr">Formation</span><span class="en">Education</span></a></li>
+      <li><a href="#projects"><span class="fr">Projets</span><span class="en">Projects</span></a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-toggle__label fr">EN</span>
+        <span class="lang-toggle__label en">FR</span>
+      </button>
+      <a class="nav__cta" href="assets/cv-zakaria-boulgarne.pdf" download>
+        <i class="fas fa-download"></i>
+        <span class="fr">CV</span><span class="en">CV</span>
+      </a>
     </div>
+  </div>
 </nav>
 
-
-<!-- ================= ACCUEIL ================= -->
-
-<header class="masthead">
-
-    <canvas id="network-canvas" aria-hidden="true"></canvas>
-
-    <div class="container px-4 px-lg-5">
-
-        <div class="text-center">
-
-            <div class="eyebrow">
-                whoami<span class="cursor"></span>
-            </div>
-
-            <h1 class="mx-auto my-0">
-                Zakaria Boulgarne
-            </h1>
-
-            <h2 class="mx-auto mt-3 mb-4">
-                Étudiant en BTS SIO<br>
-                Option SISR – Systèmes & Réseaux
-            </h2>
-
-            <div>
-                <span class="status-pill">Disponible pour un stage</span>
-            </div>
-
-            <div class="mt-3">
-                <a class="btn btn-primary" href="#profil">
-                    Voir mon profil
-                </a>
-            </div>
-
-        </div>
-
+<!-- HERO -->
+<header class="hero" id="hero">
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+  <div class="hero__content">
+    <div class="hero__badge">
+      <span class="hero__badge-dot"></span>
+      <span class="fr">Disponible pour un stage</span>
+      <span class="en">Available for internship</span>
     </div>
-
-    <div class="scroll-indicator">
-        <i class="fas fa-chevron-down"></i>
+    <h1 class="hero__name">Zakaria Boulgarne</h1>
+    <div class="hero__typed">
+      <span class="hero__typed-prefix">&gt;&nbsp;</span>
+      <span class="hero__typed-text" id="typedText"></span>
+      <span class="hero__typed-cursor">|</span>
     </div>
-
+    <p class="hero__tagline">
+      <span class="fr">Étudiant BTS SIO · Option SISR — Systèmes, Réseaux & Cybersécurité</span>
+      <span class="en">IT Student · SISR Option — Systems, Networks & Cybersecurity</span>
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#about">
+        <span class="fr">Découvrir mon profil</span>
+        <span class="en">View my profile</span>
+      </a>
+      <a class="btn btn--outline" href="#contact">
+        <span class="fr">Me contacter</span>
+        <span class="en">Contact me</span>
+      </a>
+    </div>
+    <div class="hero__stats">
+      <div class="hero__stat">
+        <span class="hero__stat-number">4</span>
+        <span class="hero__stat-label fr">Langues</span>
+        <span class="hero__stat-label en">Languages</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-number">2+</span>
+        <span class="hero__stat-label fr">Ans d'expérience</span>
+        <span class="hero__stat-label en">Years experience</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-number">BTS</span>
+        <span class="hero__stat-label fr">SIO SISR</span>
+        <span class="hero__stat-label en">SIO SISR</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <span class="fr">Défiler</span><span class="en">Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
 </header>
 
- <!-- ================= CV ================= -->
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <h2 class="section__title reveal">
+      <span class="section__title-accent"></span>
+      <span class="fr">À propos</span><span class="en">About me</span>
+    </h2>
+    <div class="about">
+      <div class="about__text reveal">
+        <p class="fr">
+          Étudiant en deuxième année de BTS SIO, option SISR (Solutions d'Infrastructure, Systèmes et Réseaux),
+          je suis passionné par l'administration système, les réseaux et la cybersécurité.
+          J'ai pu mettre ces compétences en pratique à travers un stage en entreprise
+          et un projet de déploiement d'infrastructure Windows Server.
+        </p>
+        <p class="en">
+          Second-year IT student in BTS SIO, SISR option (Infrastructure Solutions, Systems & Networks),
+          I am passionate about system administration, networking and cybersecurity.
+          I put these skills into practice through a company internship
+          and a Windows Server infrastructure deployment project.
+        </p>
+        <p class="fr">
+          Sérieux, autonome et curieux, je cherche à progresser sur le terrain au contact
+          d'équipes techniques expérimentées. Mon parcours m'a également permis de développer
+          des compétences en développement web et en gestion de projet.
+        </p>
+        <p class="en">
+          Serious, autonomous and curious, I seek to grow in the field alongside
+          experienced technical teams. My journey has also allowed me to develop
+          skills in web development and project management.
+        </p>
+      </div>
+      <div class="about__info reveal">
+        <div class="about__info-item">
+          <i class="fas fa-user"></i>
+          <div>
+            <span class="about__info-label fr">Nom</span>
+            <span class="about__info-label en">Name</span>
+            <span class="about__info-value">Zakaria Boulgarne</span>
+          </div>
+        </div>
+        <div class="about__info-item">
+          <i class="fas fa-graduation-cap"></i>
+          <div>
+            <span class="about__info-label fr">Formation</span>
+            <span class="about__info-label en">Education</span>
+            <span class="about__info-value">BTS SIO SISR</span>
+          </div>
+        </div>
+        <div class="about__info-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <span class="about__info-label fr">Localisation</span>
+            <span class="about__info-label en">Location</span>
+            <span class="about__info-value">Melun (77)</span>
+          </div>
+        </div>
+        <div class="about__info-item">
+          <i class="fas fa-car"></i>
+          <div>
+            <span class="about__info-label fr">Permis</span>
+            <span class="about__info-label en">License</span>
+            <span class="about__info-value">B</span>
+          </div>
+        </div>
+        <div class="about__info-item">
+          <i class="fas fa-futbol"></i>
+          <div>
+            <span class="about__info-label fr">Sport</span>
+            <span class="about__info-label en">Sport</span>
+            <span class="about__info-value fr">Football R2</span>
+            <span class="about__info-value en">Football (Regional)</span>
+          </div>
+        </div>
+        <div class="about__info-item">
+          <i class="fas fa-language"></i>
+          <div>
+            <span class="about__info-label fr">Langues</span>
+            <span class="about__info-label en">Languages</span>
+            <span class="about__info-value">FR · EN B2 · IT C1 · ES B1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="cv">
+<!-- SKILLS -->
+<section class="section section--alt" id="skills">
+  <div class="container">
+    <h2 class="section__title reveal">
+      <span class="section__title-accent"></span>
+      <span class="fr">Compétences</span><span class="en">Skills</span>
+    </h2>
+    <div class="skills-grid">
 
-    <div class="cv-window">
+      <div class="skill-card reveal">
+        <div class="skill-card__icon"><i class="fas fa-server"></i></div>
+        <h3 class="skill-card__title">
+          <span class="fr">Administration systèmes & réseaux</span>
+          <span class="en">Systems & Network Administration</span>
+        </h3>
+        <ul class="skill-card__list">
+          <li class="fr">Windows Server & postes clients Windows 10/11</li>
+          <li class="en">Windows Server & client workstations 10/11</li>
+          <li class="fr">Active Directory : comptes, OU, GPO</li>
+          <li class="en">Active Directory: accounts, OU, GPO</li>
+          <li class="fr">Configuration DNS, DHCP, adressage IP</li>
+          <li class="en">DNS, DHCP & IP addressing configuration</li>
+          <li class="fr">Virtualisation Proxmox / VMware</li>
+          <li class="en">Proxmox / VMware virtualization</li>
+          <li class="fr">Simulation réseau Packet Tracer / GNS3</li>
+          <li class="en">Network simulation Packet Tracer / GNS3</li>
+          <li class="fr">Administration à distance (RDP, Remmina)</li>
+          <li class="en">Remote administration (RDP, Remmina)</li>
+        </ul>
+      </div>
 
+      <div class="skill-card reveal">
+        <div class="skill-card__icon"><i class="fas fa-shield-halved"></i></div>
+        <h3 class="skill-card__title">
+          <span class="fr">Cybersécurité</span>
+          <span class="en">Cybersecurity</span>
+        </h3>
+        <ul class="skill-card__list">
+          <li class="fr">Gestion des droits et restrictions utilisateurs</li>
+          <li class="en">User rights & restrictions management</li>
+          <li class="fr">Déploiement de proxy de filtrage web</li>
+          <li class="en">Web filtering proxy deployment</li>
+          <li class="fr">Bonnes pratiques sécurité (mots de passe, MàJ, antivirus)</li>
+          <li class="en">Security best practices (passwords, updates, antivirus)</li>
+          <li class="fr">Notions réseau : TCP/IP, VLAN, sous-réseaux</li>
+          <li class="en">Networking: TCP/IP, VLAN, subnets</li>
+        </ul>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card__icon"><i class="fas fa-screwdriver-wrench"></i></div>
+        <h3 class="skill-card__title">
+          <span class="fr">Support & Maintenance</span>
+          <span class="en">Support & Maintenance</span>
+        </h3>
+        <ul class="skill-card__list">
+          <li class="fr">Diagnostic de pannes matérielles et logicielles</li>
+          <li class="en">Hardware & software troubleshooting</li>
+          <li class="fr">Réinstallation système, sauvegarde et restauration</li>
+          <li class="en">System reinstallation, backup & recovery</li>
+          <li class="fr">Assistance et accompagnement utilisateurs</li>
+          <li class="en">User assistance & support</li>
+          <li class="fr">Câblage et connectivité réseau</li>
+          <li class="en">Network cabling & connectivity</li>
+        </ul>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card__icon"><i class="fas fa-code"></i></div>
+        <h3 class="skill-card__title">
+          <span class="fr">Développement & Outils</span>
+          <span class="en">Development & Tools</span>
+        </h3>
+        <ul class="skill-card__list">
+          <li>HTML / CSS</li>
+          <li>Visual Studio Code</li>
+          <li class="fr">Consoles MMC (AD DS, DNS, GPO)</li>
+          <li class="en">MMC Consoles (AD DS, DNS, GPO)</li>
+          <li>Proxmox / VMware</li>
+          <li>Packet Tracer / GNS3</li>
+          <li class="fr">Suite Microsoft Office</li>
+          <li class="en">Microsoft Office Suite</li>
+          <li>Windows & Linux</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="container">
+    <h2 class="section__title reveal">
+      <span class="section__title-accent"></span>
+      <span class="fr">Expériences</span><span class="en">Experience</span>
+    </h2>
+    <div class="timeline">
+
+      <div class="timeline__item reveal">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date">
+            <span class="fr">Mai – Juin 2026</span>
+            <span class="en">May – June 2026</span>
+          </div>
+          <h3 class="timeline__title">
+            <span class="fr">Stage Technicien Informatique</span>
+            <span class="en">IT Technician Internship</span>
+          </h3>
+          <p class="timeline__subtitle">
+            <span class="fr">6 semaines · Entreprise</span>
+            <span class="en">6 weeks · Company</span>
+          </p>
+          <ul class="timeline__list">
+            <li class="fr">Création et gestion des comptes utilisateurs, application de restrictions d'accès</li>
+            <li class="en">User account creation & management, access restrictions</li>
+            <li class="fr">Déploiement d'un proxy de filtrage web sur les postes</li>
+            <li class="en">Web filtering proxy deployment on workstations</li>
+            <li class="fr">Gestion et maintenance courante du site internet</li>
+            <li class="en">Website management & routine maintenance</li>
+          </ul>
+          <div class="timeline__tags">
+            <span class="tag">Active Directory</span>
+            <span class="tag">Proxy</span>
+            <span class="tag">Web</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline__item reveal">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date">2024 – 2026</div>
+          <h3 class="timeline__title">
+            <span class="fr">Créateur de sites web — Indépendant</span>
+            <span class="en">Web Developer — Freelance</span>
+          </h3>
+          <p class="timeline__subtitle">
+            <span class="fr">2 ans d'expérience</span>
+            <span class="en">2 years of experience</span>
+          </p>
+          <ul class="timeline__list">
+            <li class="fr">Conception et intégration de sites en HTML/CSS pour des particuliers</li>
+            <li class="en">Design & development of HTML/CSS websites for individuals</li>
+            <li class="fr">Gestion de projet client de A à Z (cahier des charges, réalisation, livraison)</li>
+            <li class="en">End-to-end client project management (spec, build, delivery)</li>
+          </ul>
+          <div class="timeline__tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Gestion de projet</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline__item reveal">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date">2024 – 2026</div>
+          <h3 class="timeline__title">
+            <span class="fr">Support informatique & assistance</span>
+            <span class="en">IT Support & User Assistance</span>
+          </h3>
+          <p class="timeline__subtitle">
+            <span class="fr">Particuliers</span>
+            <span class="en">Private clients</span>
+          </p>
+          <ul class="timeline__list">
+            <li class="fr">Diagnostic et résolution de pannes matérielles et logicielles</li>
+            <li class="en">Hardware & software troubleshooting and repair</li>
+            <li class="fr">Installation, réinstallation et configuration de postes Windows</li>
+            <li class="en">Windows workstation install, reinstall & configuration</li>
+          </ul>
+          <div class="timeline__tags">
+            <span class="tag">Windows</span>
+            <span class="tag">Diagnostic</span>
+            <span class="tag">Support</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section section--alt" id="education">
+  <div class="container">
+    <h2 class="section__title reveal">
+      <span class="section__title-accent"></span>
+      <span class="fr">Formation</span><span class="en">Education</span>
+    </h2>
+    <div class="education-grid">
+
+      <div class="edu-card edu-card--active reveal">
+        <div class="edu-card__year">2025 – 2027</div>
+        <div class="edu-card__badge fr">En cours</div>
+        <div class="edu-card__badge en">In progress</div>
+        <h3 class="edu-card__title">BTS SIO</h3>
+        <p class="edu-card__subtitle">
+          <span class="fr">Services Informatiques aux Organisations</span>
+          <span class="en">IT Services for Organizations</span>
+        </p>
+        <p class="edu-card__detail">
+          <span class="fr">Option SISR — Systèmes, Réseaux & Cybersécurité</span>
+          <span class="en">SISR Option — Systems, Networks & Cybersecurity</span>
+        </p>
+        <p class="edu-card__school">
+          <i class="fas fa-location-dot"></i>
+          Lycée Léonard de Vinci, Melun (77)
+        </p>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-card__year">2024 – 2025</div>
+        <h3 class="edu-card__title">BTS CIEL</h3>
+        <p class="edu-card__subtitle">
+          <span class="fr">Cybersécurité, Informatique, Électronique et Réseaux</span>
+          <span class="en">Cybersecurity, IT, Electronics & Networks</span>
+        </p>
+        <p class="edu-card__detail">
+          <span class="fr">Première année</span>
+          <span class="en">First year</span>
+        </p>
+        <p class="edu-card__school">
+          <i class="fas fa-location-dot"></i>
+          <span class="fr">Lycée professionnel Galilée, Paris 15e</span>
+          <span class="en">Galilée Vocational School, Paris 15th</span>
+        </p>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-card__year">2023 – 2024</div>
+        <h3 class="edu-card__title fr">Baccalauréat général</h3>
+        <h3 class="edu-card__title en">General Baccalaureate</h3>
+        <p class="edu-card__subtitle">
+          <span class="fr">Option SES, Mathématiques</span>
+          <span class="en">Economics & Mathematics</span>
+        </p>
+        <p class="edu-card__school">
+          <i class="fas fa-location-dot"></i>
+          Jacques Amyot, Melun
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+    <h2 class="section__title reveal">
+      <span class="section__title-accent"></span>
+      <span class="fr">Projets</span><span class="en">Projects</span>
+    </h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-server"></i></div>
+          <div class="project-card__type">AP3</div>
+        </div>
+        <h3 class="project-card__title"><span class="fr">Environnement Windows Server</span><span class="en">Windows Server Environment</span></h3>
+        <p class="project-card__desc fr">Mise en place d'un serveur Windows Server et de postes clients sous Proxmox. Configuration Active Directory, DNS et dossiers partagés via MMC.</p>
+        <p class="project-card__desc en">Windows Server & client workstation setup under Proxmox. Active Directory, DNS and shared folder management via MMC.</p>
+        <div class="project-card__tags"><span class="tag">Windows Server</span><span class="tag">Proxmox</span><span class="tag">Active Directory</span><span class="tag">DNS</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-network-wired"></i></div>
+          <div class="project-card__type">AP4</div>
+        </div>
+        <h3 class="project-card__title">GLPI, Postfix & Switch</h3>
+        <p class="project-card__desc fr">Déploiement de GLPI pour la gestion de parc, configuration d'un serveur mail Postfix et administration de switchs réseau.</p>
+        <p class="project-card__desc en">GLPI deployment for asset management, Postfix mail server setup and network switch administration.</p>
+        <div class="project-card__tags"><span class="tag">GLPI</span><span class="tag">Postfix</span><span class="tag">Switch</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-hard-drive"></i></div>
+          <div class="project-card__type">AP5</div>
+        </div>
+        <h3 class="project-card__title">OMV & RANCID</h3>
+        <p class="project-card__desc fr">Mise en place d'OpenMediaVault pour le stockage réseau et de RANCID pour la sauvegarde automatique des configurations réseau.</p>
+        <p class="project-card__desc en">OpenMediaVault setup for network storage and RANCID for automatic backup of network equipment configs.</p>
+        <div class="project-card__tags"><span class="tag">OpenMediaVault</span><span class="tag">RANCID</span><span class="tag">NAS</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-chart-line"></i></div>
+          <div class="project-card__type">AP6</div>
+        </div>
+        <h3 class="project-card__title"><span class="fr">Supervision réseau</span><span class="en">Network Monitoring</span></h3>
+        <p class="project-card__desc fr">Mise en place d'outils de supervision pour surveiller l'état du réseau, détecter les pannes et alerter en temps réel.</p>
+        <p class="project-card__desc en">Monitoring tools deployment to track network health, detect failures and trigger real-time alerts.</p>
+        <div class="project-card__tags"><span class="tag">Monitoring</span><span class="tag">SNMP</span><span class="tag">Alerting</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-scroll"></i></div>
+          <div class="project-card__type">AP7</div>
+        </div>
+        <h3 class="project-card__title"><span class="fr">Journalisation</span><span class="en">Logging</span></h3>
+        <p class="project-card__desc fr">Dispositifs de journalisation pour collecter, centraliser et analyser les logs système et réseau.</p>
+        <p class="project-card__desc en">Logging infrastructure to collect, centralize and analyze system and network logs.</p>
+        <div class="project-card__tags"><span class="tag">Syslog</span><span class="tag">Logs</span><span class="tag">Linux</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-wifi"></i></div>
+          <div class="project-card__type">AP8</div>
+        </div>
+        <h3 class="project-card__title">DHCP, RADIUS & GLPI</h3>
+        <p class="project-card__desc fr">Configuration de services DHCP et RADIUS pour l'authentification réseau, couplée à la gestion de parc GLPI.</p>
+        <p class="project-card__desc en">DHCP and RADIUS services for network authentication, coupled with GLPI asset management.</p>
+        <div class="project-card__tags"><span class="tag">DHCP</span><span class="tag">RADIUS</span><span class="tag">GLPI</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-clone"></i></div>
+          <div class="project-card__type">AP9</div>
+        </div>
+        <h3 class="project-card__title"><span class="fr">Haute disponibilité</span><span class="en">High Availability</span></h3>
+        <p class="project-card__desc fr">Solutions de haute disponibilité sous Windows Server : clustering, réplication et basculement automatique.</p>
+        <p class="project-card__desc en">Windows Server high availability: clustering, replication and automatic failover.</p>
+        <div class="project-card__tags"><span class="tag">Clustering</span><span class="tag">Failover</span><span class="tag">Windows Server</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-arrows-rotate"></i></div>
+          <div class="project-card__type">AP10</div>
+        </div>
+        <h3 class="project-card__title">HAProxy & Heartbeat</h3>
+        <p class="project-card__desc fr">Réplication de données, répartiteur de charge HAProxy et service Heartbeat pour la haute disponibilité.</p>
+        <p class="project-card__desc en">Data replication, HAProxy load balancer and Heartbeat service for high availability.</p>
+        <div class="project-card__tags"><span class="tag">HAProxy</span><span class="tag">Heartbeat</span><span class="tag">Load Balancing</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-card__header">
+          <div class="project-card__icon"><i class="fas fa-shield-halved"></i></div>
+          <div class="project-card__type">AP11</div>
+        </div>
+        <h3 class="project-card__title"><span class="fr">Dispositifs de sécurité</span><span class="en">Security Devices</span></h3>
+        <p class="project-card__desc fr">Mise en place de dispositifs de sécurité réseau : pare-feu, filtrage, segmentation et politiques d'accès.</p>
+        <p class="project-card__desc en">Network security devices: firewalls, filtering, segmentation and access policies.</p>
+        <div class="project-card__tags"><span class="tag">Firewall</span><span class="tag">Filtering</span><span class="tag">Security</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section class="section section--alt" id="cv">
+  <div class="container">
+    <h2 class="section__title reveal">
+      <span class="section__title-accent"></span>
+      <span class="fr">Mon CV</span><span class="en">My Resume</span>
+    </h2>
+    <div class="cv-section reveal">
+      <div class="cv-window">
         <div class="cv-titlebar">
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="filename">cv_zakaria_boulgarne.txt</span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="cv-filename">cv_zakaria_boulgarne.pdf</span>
         </div>
-
-        <div class="cv-document">
-
-            <!-- ================= COLONNE GAUCHE ================= -->
-
-            <aside class="cv-left">
-
-                <!-- COMPETENCES -->
-
-                <div class="cv-left-section">
-
-                    <h3 class="cv-left-title">
-                        Compétences
-                    </h3>
-
-                    <div class="cv-left-subtitle">
-                        Maintenance & support
-                    </div>
-
-                    <ul>
-                        <li>
-                            Installation et configuration de postes Windows
-                        </li>
-
-                        <li>
-                            Diagnostic de pannes matérielles et logicielles
-                        </li>
-
-                        <li>
-                            Assistance aux utilisateurs
-                        </li>
-
-                        <li>
-                            Réinstallation système, sauvegarde et restauration
-                        </li>
-
-                        <li>
-                            Installation et configuration de postes informatiques
-                            (Windows)
-                        </li>
-                    </ul>
-
-                    <div class="cv-left-subtitle" style="margin-top:12px;">
-                        Systèmes & réseaux
-                    </div>
-
-                    <ul>
-                        <li>
-                            Windows / bases Linux
-                        </li>
-
-                        <li>
-                            Notions réseau : TCP/IP, DHCP, DNS
-                        </li>
-
-                        <li>
-                            Branchement et test réseau
-                        </li>
-
-                        <li>
-                            Sensibilisation à la cybersécurité
-                            (mots de passe, mises à jour, antivirus)
-                        </li>
-                    </ul>
-
-                </div>
-
-
-                <!-- OUTILS -->
-
-                <div class="cv-left-section">
-
-                    <h3 class="cv-left-title">
-                        Outils
-                    </h3>
-
-                    <ul>
-
-                        <li>
-                            Visual Studio Code
-                        </li>
-
-                        <li>
-                            Suite Microsoft Office
-                        </li>
-
-                        <li>
-                            Environnements Windows & Linux
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- CENTRES D'INTERET -->
-
-                <div class="cv-left-section">
-
-                    <h3 class="cv-left-title">
-                        Centres d'intérêt
-                    </h3>
-
-                    <ul>
-
-                        <li>
-                            Maintenance informatique & réseaux
-                        </li>
-
-                        <li>
-                            Veille technologique (IT, cybersécurité)
-                        </li>
-
-                        <li>
-                            Football en compétition
-                            (R2 – esprit d'équipe)
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- CONTACT -->
-
-                <div class="cv-left-section">
-
-                    <h3 class="cv-left-title">
-                        Contact
-                    </h3>
-
-                    <ul class="cv-contact">
-
-                        <li>
-                            <i class="fas fa-location-dot"></i>
-                            <span>
-                                20 rue des Fabriques, Melun
-                            </span>
-                        </li>
-
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <span>
-                                zakariaboulgarne@gmail.com
-                            </span>
-                        </li>
-
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <span>
-                                07.79.55.41.34
-                            </span>
-                        </li>
-
-                        <li>
-                            <i class="fas fa-car"></i>
-                            <span>
-                                permis : B
-                            </span>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- LANGUES -->
-
-                <div class="cv-left-section">
-
-                    <h3 class="cv-left-title">
-                        Langues
-                    </h3>
-
-                    <ul class="cv-languages">
-
-                        <li>
-                            Français : courant
-                        </li>
-
-                        <li>
-                            Anglais : B2
-                        </li>
-
-                        <li>
-                            Italien : C1
-                        </li>
-
-                        <li>
-                            Espagnol : B1
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </aside>
-
-
-            <!-- ================= COLONNE DROITE ================= -->
-
-            <main class="cv-right">
-
-                <!-- NOM -->
-
-                <h1 class="cv-name">
-                    Zakaria Boulgarne
-                </h1>
-                <span class="cv-role">Technicien maintenance informatique — BTS SIO SISR</span>
-
-
-                <!-- FORMATION -->
-
-                <div class="cv-right-section">
-
-                    <h3 class="cv-right-title">
-                        Formation
-                    </h3>
-
-
-                    <div class="cv-formation-item">
-
-                        <strong>
-                            (2025-2027) - Première année BTS SIO
-                            (Services Informatiques aux Organisations)
-                            - (En cours)
-                        </strong>
-
-                        <p class="cv-school">
-                            lycée léonard de vinci, Melun 77000
-                        </p>
-
-                    </div>
-
-
-                    <div class="cv-formation-item">
-
-                        <strong>
-                            (2024-2025) - Première année BTS CIEL
-                            (Cybersécurité informatique, électronique et réseaux)
-                        </strong>
-
-                        <p class="cv-school">
-                            Lycée professionnel Galilée,
-                            Paris 13e Arrondissement
-                        </p>
-
-                    </div>
-
-
-                    <div class="cv-formation-item">
-
-                        <strong>
-                            (2023-2024) - Bac général
-                        </strong>
-
-                        <p>
-                            Option SES, Mathématique
-                        </p>
-
-                        <p class="cv-school">
-                            Jacques Amyot, Melun
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- EXPERIENCES -->
-
-                <div class="cv-right-section">
-
-                    <h3 class="cv-right-title">
-                        Expériences
-                    </h3>
-
-                    <ul class="cv-experiences">
-
-                        <li>
-                            Créateur de sites indépendant – 2 ans
-                        </li>
-
-                        <li>
-                            Support informatique & projets personnels – 2 ans
-                        </li>
-
-                        <li>
-                            Assistance technique auprès de clients et utilisateurs
-                        </li>
-
-                        <li>
-                            Résolution de problèmes logiciels
-                        </li>
-
-                        <li>
-                            Gestion de projets informatiques de la conception
-                            à la mise en ligne
-                        </li>
-
-                        <li>
-                            Relation client et support utilisateur
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- PROFIL -->
-
-                <div class="cv-right-section">
-
-                    <h3 class="cv-right-title">
-                        Profil
-                    </h3>
-
-                    <p class="cv-profile">
-
-                        Étudiant en BTS SIO, passionné par la maintenance
-                        informatique et les réseaux. Curieux, rigoureux et autonome,
-                        je souhaite effectuer un stage en maintenance informatique
-                        afin de développer mes compétences en support utilisateur,
-                        installation de postes et diagnostic de pannes au sein d'un
-                        environnement professionnel.
-
-                    </p>
-
-                </div>
-
-
-                <!-- PERSONNELLES -->
-
-                <div class="cv-right-section">
-
-                    <h3 class="cv-right-title">
-                        Personnelles
-                    </h3>
-
-                    <ul class="cv-personal">
-
-                        <li>
-                            Travail en équipe (football niveau régional R2)
-                        </li>
-
-                        <li>
-                            Sens du service
-                        </li>
-
-                        <li>
-                            Autonomie
-                        </li>
-
-                        <li>
-                            Rigueur
-                        </li>
-
-                        <li>
-                            Bonne gestion des priorités
-                        </li>
-
-                        <li>
-                            Capacité d’adaptation
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </main>
-
+        <div class="cv-preview">
+          <div class="cv-preview__content">
+            <div class="cv-preview__left">
+              <h4 class="cv-preview__heading fr">Compétences clés</h4>
+              <h4 class="cv-preview__heading en">Key Skills</h4>
+              <ul>
+                <li>Windows Server / AD / DNS / DHCP</li>
+                <li>Proxmox / VMware</li>
+                <li>TCP/IP, VLAN</li>
+                <li>Packet Tracer / GNS3</li>
+                <li>HTML / CSS</li>
+                <li>RDP / Remmina</li>
+              </ul>
+              <h4 class="cv-preview__heading fr">Langues</h4>
+              <h4 class="cv-preview__heading en">Languages</h4>
+              <div class="cv-preview__langs">
+                <div class="lang-bar"><span>Français</span><div class="lang-bar__fill" style="width:100%"></div></div>
+                <div class="lang-bar"><span>Italien · C1</span><div class="lang-bar__fill" style="width:85%"></div></div>
+                <div class="lang-bar"><span>Anglais · B2</span><div class="lang-bar__fill" style="width:70%"></div></div>
+                <div class="lang-bar"><span>Espagnol · B1</span><div class="lang-bar__fill" style="width:55%"></div></div>
+              </div>
+            </div>
+            <div class="cv-preview__right">
+              <h3 class="cv-preview__name">Zakaria Boulgarne</h3>
+              <p class="cv-preview__role">BTS SIO SISR · <span class="fr">Systèmes & Réseaux</span><span class="en">Systems & Networks</span></p>
+              <p class="cv-preview__summary fr">
+                Étudiant en deuxième année de BTS SIO option SISR, intéressé par l'administration système,
+                les réseaux et la cybersécurité. Sérieux, autonome et curieux.
+              </p>
+              <p class="cv-preview__summary en">
+                Second-year BTS SIO SISR student, interested in system administration,
+                networking and cybersecurity. Serious, autonomous and curious.
+              </p>
+            </div>
+          </div>
         </div>
-
+      </div>
+      <div class="cv-actions">
+        <a class="btn btn--primary" href="assets/cv-zakaria-boulgarne.pdf" download>
+          <i class="fas fa-download"></i>
+          <span class="fr">Télécharger le CV complet</span>
+          <span class="en">Download full resume</span>
+        </a>
+      </div>
     </div>
-
+  </div>
 </section>
 
-<!-- ================= PROFIL ================= -->
-
-<section class="about-section text-center" id="profil">
-
-    <div class="container px-4 px-lg-5">
-
-        <div class="row justify-content-center">
-
-            <div class="col-lg-9">
-
-                <h2 class="section-title mb-4 justify-content-center">
-                    Profil
-                </h2>
-
-                <p class="text-white-50">
-
-                    Étudiant en BTS SIO, passionné par la maintenance
-                    informatique et les réseaux. Curieux, rigoureux et autonome,
-                    je souhaite effectuer un stage en maintenance informatique
-                    afin de développer mes compétences en support utilisateur,
-                    installation de postes et diagnostic de pannes au sein
-                    d'un environnement professionnel.
-
-                </p>
-
-                <p class="text-white-50">
-
-                    Mon parcours en informatique m'a également permis de
-                    développer des connaissances en systèmes, réseaux,
-                    cybersécurité et développement web.
-
-                </p>
-
-            </div>
-
-        </div>
-
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <h2 class="section__title reveal">
+      <span class="section__title-accent"></span>
+      Contact
+    </h2>
+    <p class="contact__intro reveal">
+      <span class="fr">N'hésitez pas à me contacter pour toute opportunité de stage ou de collaboration.</span>
+      <span class="en">Feel free to reach out for any internship opportunity or collaboration.</span>
+    </p>
+    <div class="contact-grid reveal">
+      <a class="contact-card" href="mailto:zakariaboulgarne@gmail.com">
+        <i class="fas fa-envelope"></i>
+        <span class="contact-card__label">Email</span>
+        <span class="contact-card__value">zakariaboulgarne@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:+33779554134">
+        <i class="fas fa-phone"></i>
+        <span class="contact-card__label fr">Téléphone</span>
+        <span class="contact-card__label en">Phone</span>
+        <span class="contact-card__value">07 79 55 41 34</span>
+      </a>
+      <div class="contact-card">
+        <i class="fas fa-location-dot"></i>
+        <span class="contact-card__label fr">Localisation</span>
+        <span class="contact-card__label en">Location</span>
+        <span class="contact-card__value">Melun (77000)</span>
+      </div>
+      <div class="contact-card">
+        <i class="fas fa-car"></i>
+        <span class="contact-card__label fr">Mobilité</span>
+        <span class="contact-card__label en">Mobility</span>
+        <span class="contact-card__value fr">Permis B — Véhiculé</span>
+        <span class="contact-card__value en">Driver's license</span>
+      </div>
     </div>
-
+    <div class="contact-social reveal">
+      <a href="https://github.com/Boulgarne" target="_blank" rel="noopener" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+      </a>
+    </div>
+  </div>
 </section>
 
-
-<!-- ================= FORMATION ================= -->
-
-<section class="projects-section bg-light" id="formation">
-
-    <div class="container px-4 px-lg-5">
-
-        <h2 class="text-center section-title mb-5 justify-content-center">
-            Formation
-        </h2>
-
-        <div class="timeline">
-
-            <div class="timeline-item">
-
-                <div class="timeline-year">
-                    2025 – 2027
-                </div>
-
-                <h4>
-                    Première année BTS SIO
-                    <small>(Services Informatiques aux Organisations)</small>
-                </h4>
-
-                <p class="text-muted mb-1">
-                    Option SISR – Systèmes, Réseaux et Cybersécurité
-                </p>
-
-                <p>
-                    Lycée Léonard de Vinci – Melun (77000)
-                </p>
-
-                <span class="badge-skill">
-                    En cours
-                </span>
-
-            </div>
-
-
-            <div class="timeline-item">
-
-                <div class="timeline-year">
-                    2024 – 2025
-                </div>
-
-                <h4>
-                    Première année BTS CIEL
-                </h4>
-
-                <p class="text-muted">
-                    Cybersécurité, Informatique, Électronique et Réseaux
-                </p>
-
-                <p>
-                    Lycée professionnel Galilée –
-                    Paris 13e arrondissement
-                </p>
-
-            </div>
-
-
-            <div class="timeline-item">
-
-                <div class="timeline-year">
-                    2023 – 2024
-                </div>
-
-                <h4>
-                    Baccalauréat général
-                </h4>
-
-                <p>
-                    Options SES et Mathématiques
-                </p>
-
-                <p>
-                    Lycée Jacques Amyot – Melun
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= COMPETENCES ================= -->
-
-<section class="projects-section" id="competences">
-
-    <div class="container px-4 px-lg-5">
-
-        <h2 class="text-center section-title mb-5 justify-content-center">
-            Compétences
-        </h2>
-
-
-        <div class="row g-4">
-
-            <!-- Maintenance -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="skill-card text-center">
-
-                    <i class="fas fa-screwdriver-wrench"></i>
-
-                    <h4>
-                        Maintenance & Support
-                    </h4>
-
-                    <ul class="text-start">
-
-                        <li>
-                            Installation et configuration
-                            de postes Windows
-                        </li>
-
-                        <li>
-                            Diagnostic de pannes matérielles
-                            et logicielles
-                        </li>
-
-                        <li>
-                            Assistance aux utilisateurs
-                        </li>
-
-                        <li>
-                            Réinstallation système
-                        </li>
-
-                        <li>
-                            Sauvegarde et restauration
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-
-            <!-- Réseaux -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="skill-card text-center">
-
-                    <i class="fas fa-network-wired"></i>
-
-                    <h4>
-                        Systèmes & Réseaux
-                    </h4>
-
-                    <ul class="text-start">
-
-                        <li>
-                            Windows / bases Linux
-                        </li>
-
-                        <li>
-                            Notions réseau :
-                            TCP/IP, DHCP, DNS
-                        </li>
-
-                        <li>
-                            Branchement et test réseau
-                        </li>
-
-                        <li>
-                            Sensibilisation à la cybersécurité
-                        </li>
-
-                        <li>
-                            Mots de passe, mises à jour
-                            et antivirus
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-
-            <!-- Outils -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="skill-card text-center">
-
-                    <i class="fas fa-laptop-code"></i>
-
-                    <h4>
-                        Outils
-                    </h4>
-
-                    <ul class="text-start">
-
-                        <li>
-                            Visual Studio Code
-                        </li>
-
-                        <li>
-                            Microsoft Office
-                        </li>
-
-                        <li>
-                            Windows
-                        </li>
-
-                        <li>
-                            Linux
-                        </li>
-
-                        <li>
-                            Environnements informatiques
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Centres d'intérêt -->
-
-        <div class="row mt-5">
-
-            <div class="col-lg-8 mx-auto">
-
-                <div class="info-card text-center">
-
-                    <h4 class="mb-4">
-                        Centres d'intérêt
-                    </h4>
-
-                    <p>
-                        <strong>Maintenance informatique & réseaux</strong>
-                    </p>
-
-                    <p>
-                        Veille technologique
-                        (IT, cybersécurité)
-                    </p>
-
-                    <p>
-                        Football en compétition
-                        (R2 – esprit d'équipe)
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= EXPERIENCES ================= -->
-
-<section class="about-section" id="experiences">
-
-    <div class="container px-4 px-lg-5">
-
-        <h2 class="text-center section-title mb-5 justify-content-center">
-            Expériences
-        </h2>
-
-        <div class="row g-4">
-
-            <!-- Création de sites freelance -->
-
-            <div class="col-lg-6">
-
-                <div class="experience-card">
-
-                    <h4>
-                        Créateur de sites web – Freelance
-                    </h4>
-
-                    <p class="text-muted">
-                        Expérience en cours
-                    </p>
-
-                    <ul>
-
-                        <li>
-                            Création et mise en ligne de sites web
-                        </li>
-
-                        <li>
-                            Développement avec HTML, CSS et JavaScript
-                        </li>
-
-                        <li>
-                            Gestion de projets informatiques de la conception
-                            jusqu'à la mise en ligne
-                        </li>
-
-                        <li>
-                            Écoute des besoins et accompagnement des clients
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-
-            <!-- Support informatique -->
-
-            <div class="col-lg-6">
-
-                <div class="experience-card">
-
-                    <h4>
-                        Support informatique
-                    </h4>
-
-                    <p class="text-muted">
-                        Expérience en cours – BTS SIO
-                    </p>
-
-                    <ul>
-
-                        <li>
-                            Assistance technique auprès de clients et utilisateurs
-                        </li>
-
-                        <li>
-                            Installation et configuration de postes informatiques
-                        </li>
-
-                        <li>
-                            Diagnostic et résolution de problèmes matériels
-                            et logiciels
-                        </li>
-
-                        <li>
-                            Support et accompagnement des utilisateurs
-                        </li>
-
-                        <li>
-                            Mise en pratique des compétences acquises en BTS SIO
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-
-            <!-- BTS SIO -->
-
-            <div class="col-lg-8 mx-auto">
-
-                <div class="experience-card">
-
-                    <h4>
-                        Mise en pratique informatique – BTS SIO
-                    </h4>
-
-                    <p class="text-muted">
-                        En cours
-                    </p>
-
-                    <p>
-                        Développement continu de mes compétences en systèmes,
-                        réseaux, maintenance informatique, support utilisateur
-                        et cybersécurité dans le cadre de ma formation en
-                        BTS SIO option SISR.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= QUALITES ================= -->
-
-<section class="projects-section bg-light">
-
-    <div class="container px-4 px-lg-5">
-
-        <h2 class="text-center section-title mb-5 justify-content-center">
-            Qualités professionnelles
-        </h2>
-
-        <div class="row justify-content-center">
-
-            <div class="col-lg-8">
-
-                <div class="info-card text-center">
-
-                    <ul class="quality-list text-start">
-
-                        <li>
-                            Travail en équipe
-                            (football niveau régional R2)
-                        </li>
-
-                        <li>
-                            Sens du service
-                        </li>
-
-                        <li>
-                            Autonomie
-                        </li>
-
-                        <li>
-                            Rigueur
-                        </li>
-
-                        <li>
-                            Bonne gestion des priorités
-                        </li>
-
-                        <li>
-                            Capacité d'adaptation
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= LANGUES ================= -->
-
-<section class="projects-section">
-
-    <div class="container px-4 px-lg-5">
-
-        <h2 class="text-center section-title mb-5 justify-content-center">
-            Langues
-        </h2>
-
-        <div class="row justify-content-center">
-
-            <div class="col-lg-6">
-
-                <div class="info-card">
-
-                    <ul class="language-list">
-
-                        <li>
-                            <strong>Français :</strong> courant
-                        </li>
-
-                        <li>
-                            <strong>Anglais :</strong> B2
-                        </li>
-
-                        <li>
-                            <strong>Italien :</strong> C1
-                        </li>
-
-                        <li>
-                            <strong>Espagnol :</strong> B1
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= CONTACT ================= -->
-
-<section class="signup-section" id="contact">
-
-    <div class="container px-4 px-lg-5 text-center">
-
-        <h2 class="section-title mb-5 justify-content-center">
-            Contact
-        </h2>
-
-        <div class="row justify-content-center">
-
-            <div class="col-lg-6">
-
-                <div class="contact-item text-white-50">
-                    <i class="fas fa-location-dot"></i>
-                    20 rue des Fabriques, Melun
-                </div>
-
-                <div class="contact-item text-white-50">
-                    <i class="fas fa-envelope"></i>
-                    zakariaboulgarne@gmail.com
-                </div>
-
-                <div class="contact-item text-white-50">
-                    <i class="fas fa-phone"></i>
-                    07 79 55 41 34
-                </div>
-
-                <div class="contact-item text-white-50">
-                    <i class="fas fa-car"></i>
-                    Permis B
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= FOOTER ================= -->
-
-<footer class="footer small text-center">
-
-    <div class="container px-4 px-lg-5">
-
-        © 2026 – Zakaria Boulgarne
-
-    </div>
-
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2026 Zakaria Boulgarne ·
+      <span class="fr">Tous droits réservés</span>
+      <span class="en">All rights reserved</span>
+    </p>
+  </div>
 </footer>
 
-
-<!-- Bootstrap JS -->
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js">
-</script>
-
 <script src="js/scripts.js"></script>
-
 </body>
 </html>
