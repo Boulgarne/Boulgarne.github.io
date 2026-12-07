@@ -6,11 +6,11 @@
   if (canvas) {
     const ctx = canvas.getContext('2d');
     let w, h;
-    let mouseX = -500, mouseY = -500;
-    let targetX = -500, targetY = -500;
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let targetX = mouseX, targetY = mouseY;
     let hue = 145; // green
     const particles = [];
-    const PARTICLE_COUNT = 60;
+    const PARTICLE_COUNT = 80;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function resize() {
@@ -23,10 +23,10 @@
       reset() {
         this.x = Math.random() * w;
         this.y = Math.random() * h;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = (Math.random() - 0.5) * 0.4;
-        this.speedY = (Math.random() - 0.5) * 0.4;
-        this.opacity = Math.random() * 0.5 + 0.1;
+        this.size = Math.random() * 2.5 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.5 + 0.3;
       }
       update() {
         this.x += this.speedX;
@@ -35,11 +35,11 @@
         const dy = this.y - mouseY;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 200) {
-          this.opacity = Math.min(0.8, this.opacity + 0.02);
-          this.size = Math.min(3.5, this.size + 0.02);
+          this.opacity = Math.min(1, this.opacity + 0.03);
+          this.size = Math.min(4, this.size + 0.03);
         } else {
-          this.opacity = Math.max(0.1, this.opacity - 0.005);
-          this.size = Math.max(0.5, this.size - 0.01);
+          this.opacity = Math.max(0.3, this.opacity - 0.005);
+          this.size = Math.max(1, this.size - 0.01);
         }
         if (this.x < 0 || this.x > w) this.speedX *= -1;
         if (this.y < 0 || this.y > h) this.speedY *= -1;
@@ -47,7 +47,7 @@
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${hue}, 90%, 65%, ${this.opacity})`;
+        ctx.fillStyle = `hsla(${hue}, 100%, 70%, ${this.opacity})`;
         ctx.fill();
       }
     }
@@ -63,10 +63,10 @@
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          if (dist < 150) {
             ctx.beginPath();
-            ctx.strokeStyle = `hsla(${hue}, 80%, 55%, ${0.08 * (1 - dist / 120)})`;
-            ctx.lineWidth = 0.5;
+            ctx.strokeStyle = `hsla(${hue}, 80%, 60%, ${0.15 * (1 - dist / 150)})`;
+            ctx.lineWidth = 0.6;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
@@ -82,17 +82,19 @@
       targetX += (mouseX - targetX) * 0.08;
       targetY += (mouseY - targetY) * 0.08;
 
-      // Main glow
-      const g1 = ctx.createRadialGradient(targetX, targetY, 0, targetX, targetY, 350);
-      g1.addColorStop(0, `hsla(${hue}, 100%, 55%, 0.12)`);
-      g1.addColorStop(0.4, `hsla(${hue}, 90%, 45%, 0.04)`);
+      // Main glow — large soft halo
+      const g1 = ctx.createRadialGradient(targetX, targetY, 0, targetX, targetY, 400);
+      g1.addColorStop(0, `hsla(${hue}, 100%, 55%, 0.35)`);
+      g1.addColorStop(0.3, `hsla(${hue}, 90%, 45%, 0.12)`);
+      g1.addColorStop(0.7, `hsla(${hue}, 80%, 40%, 0.03)`);
       g1.addColorStop(1, 'transparent');
       ctx.fillStyle = g1;
       ctx.fillRect(0, 0, w, h);
 
-      // Secondary glow
-      const g2 = ctx.createRadialGradient(targetX, targetY, 0, targetX, targetY, 150);
-      g2.addColorStop(0, `hsla(${hue}, 100%, 70%, 0.08)`);
+      // Secondary glow — bright core
+      const g2 = ctx.createRadialGradient(targetX, targetY, 0, targetX, targetY, 180);
+      g2.addColorStop(0, `hsla(${hue}, 100%, 70%, 0.2)`);
+      g2.addColorStop(0.5, `hsla(${hue}, 100%, 60%, 0.06)`);
       g2.addColorStop(1, 'transparent');
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, w, h);
@@ -106,7 +108,7 @@
 
     document.addEventListener('mousemove', e => {
       mouseX = e.clientX;
-      mouseY = e.clientY + window.scrollY;
+      mouseY = e.clientY;
     });
 
     document.addEventListener('click', e => {
