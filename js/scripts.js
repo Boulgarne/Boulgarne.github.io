@@ -118,8 +118,8 @@
 
     resize();
     initParticles();
-    if (!prefersReduced) animate();
-    window.addEventListener('resize', () => { resize(); initParticles(); });
+    animate();
+    window.addEventListener('resize', () => { resize(); initParticles(); if (prefersReduced) animate(); });
   }
 
   // ---- Navbar scroll ----
