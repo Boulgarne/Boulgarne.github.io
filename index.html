@@ -11,9 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-  <link href="css/styles.css?v=2" rel="stylesheet">
+  <link href="css/styles.css?v=3" rel="stylesheet">
 </head>
 <body id="page-top">
+
+<!-- Interactive glow background -->
+<canvas id="glow-canvas" aria-hidden="true"></canvas>
 
 <!-- NAV -->
 <nav class="nav" id="mainNav">
@@ -45,7 +48,6 @@
 
 <!-- HERO -->
 <header class="hero" id="hero">
-  <canvas id="network-canvas" aria-hidden="true"></canvas>
   <div class="hero__content">
     <div class="hero__badge">
       <span class="hero__badge-dot"></span>
@@ -128,7 +130,7 @@
           skills in web development and project management.
         </p>
       </div>
-      <div class="about__info reveal">
+      <div class="about__info glass reveal">
         <div class="about__info-item">
           <i class="fas fa-user"></i>
           <div>
@@ -192,7 +194,7 @@
     </h2>
     <div class="skills-grid">
 
-      <div class="skill-card reveal">
+      <div class="skill-card glass reveal">
         <div class="skill-card__icon"><i class="fas fa-server"></i></div>
         <h3 class="skill-card__title">
           <span class="fr">Administration systèmes & réseaux</span>
@@ -214,7 +216,7 @@
         </ul>
       </div>
 
-      <div class="skill-card reveal">
+      <div class="skill-card glass reveal">
         <div class="skill-card__icon"><i class="fas fa-shield-halved"></i></div>
         <h3 class="skill-card__title">
           <span class="fr">Cybersécurité</span>
@@ -232,7 +234,7 @@
         </ul>
       </div>
 
-      <div class="skill-card reveal">
+      <div class="skill-card glass reveal">
         <div class="skill-card__icon"><i class="fas fa-screwdriver-wrench"></i></div>
         <h3 class="skill-card__title">
           <span class="fr">Support & Maintenance</span>
@@ -250,7 +252,7 @@
         </ul>
       </div>
 
-      <div class="skill-card reveal">
+      <div class="skill-card glass reveal">
         <div class="skill-card__icon"><i class="fas fa-code"></i></div>
         <h3 class="skill-card__title">
           <span class="fr">Développement & Outils</span>
@@ -284,7 +286,7 @@
 
       <div class="timeline__item reveal">
         <div class="timeline__dot"></div>
-        <div class="timeline__card">
+        <div class="timeline__card glass">
           <div class="timeline__date">
             <span class="fr">Mai – Juin 2026</span>
             <span class="en">May – June 2026</span>
@@ -315,7 +317,7 @@
 
       <div class="timeline__item reveal">
         <div class="timeline__dot"></div>
-        <div class="timeline__card">
+        <div class="timeline__card glass">
           <div class="timeline__date">2024 – 2026</div>
           <h3 class="timeline__title">
             <span class="fr">Créateur de sites web — Indépendant</span>
@@ -341,7 +343,7 @@
 
       <div class="timeline__item reveal">
         <div class="timeline__dot"></div>
-        <div class="timeline__card">
+        <div class="timeline__card glass">
           <div class="timeline__date">2024 – 2026</div>
           <h3 class="timeline__title">
             <span class="fr">Support informatique & assistance</span>
@@ -378,7 +380,7 @@
     </h2>
     <div class="education-grid">
 
-      <div class="edu-card edu-card--active reveal">
+      <div class="edu-card edu-card--active glass reveal">
         <div class="edu-card__year">2025 – 2027</div>
         <div class="edu-card__badge fr">En cours</div>
         <div class="edu-card__badge en">In progress</div>
@@ -397,7 +399,7 @@
         </p>
       </div>
 
-      <div class="edu-card reveal">
+      <div class="edu-card glass reveal">
         <div class="edu-card__year">2024 – 2025</div>
         <h3 class="edu-card__title">BTS CIEL</h3>
         <p class="edu-card__subtitle">
@@ -415,7 +417,7 @@
         </p>
       </div>
 
-      <div class="edu-card reveal">
+      <div class="edu-card glass reveal">
         <div class="edu-card__year">2023 – 2024</div>
         <h3 class="edu-card__title fr">Baccalauréat général</h3>
         <h3 class="edu-card__title en">General Baccalaureate</h3>
@@ -442,7 +444,7 @@
     </h2>
     <div class="projects-grid">
 
-      <div class="project-card reveal">
+      <a href="projects/ap3.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-server"></i></div>
           <div class="project-card__type">AP3</div>
@@ -451,9 +453,10 @@
         <p class="project-card__desc fr">Mise en place d'un serveur Windows Server et de postes clients sous Proxmox. Configuration Active Directory, DNS et dossiers partagés via MMC.</p>
         <p class="project-card__desc en">Windows Server & client workstation setup under Proxmox. Active Directory, DNS and shared folder management via MMC.</p>
         <div class="project-card__tags"><span class="tag">Windows Server</span><span class="tag">Proxmox</span><span class="tag">Active Directory</span><span class="tag">DNS</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
-      <div class="project-card reveal">
+      <a href="projects/ap4.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-network-wired"></i></div>
           <div class="project-card__type">AP4</div>
@@ -462,9 +465,10 @@
         <p class="project-card__desc fr">Déploiement de GLPI pour la gestion de parc, configuration d'un serveur mail Postfix et administration de switchs réseau.</p>
         <p class="project-card__desc en">GLPI deployment for asset management, Postfix mail server setup and network switch administration.</p>
         <div class="project-card__tags"><span class="tag">GLPI</span><span class="tag">Postfix</span><span class="tag">Switch</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
-      <div class="project-card reveal">
+      <a href="projects/ap5.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-hard-drive"></i></div>
           <div class="project-card__type">AP5</div>
@@ -473,9 +477,10 @@
         <p class="project-card__desc fr">Mise en place d'OpenMediaVault pour le stockage réseau et de RANCID pour la sauvegarde automatique des configurations réseau.</p>
         <p class="project-card__desc en">OpenMediaVault setup for network storage and RANCID for automatic backup of network equipment configs.</p>
         <div class="project-card__tags"><span class="tag">OpenMediaVault</span><span class="tag">RANCID</span><span class="tag">NAS</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
-      <div class="project-card reveal">
+      <a href="projects/ap6.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-chart-line"></i></div>
           <div class="project-card__type">AP6</div>
@@ -484,9 +489,10 @@
         <p class="project-card__desc fr">Mise en place d'outils de supervision pour surveiller l'état du réseau, détecter les pannes et alerter en temps réel.</p>
         <p class="project-card__desc en">Monitoring tools deployment to track network health, detect failures and trigger real-time alerts.</p>
         <div class="project-card__tags"><span class="tag">Monitoring</span><span class="tag">SNMP</span><span class="tag">Alerting</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
-      <div class="project-card reveal">
+      <a href="projects/ap7.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-scroll"></i></div>
           <div class="project-card__type">AP7</div>
@@ -495,9 +501,10 @@
         <p class="project-card__desc fr">Dispositifs de journalisation pour collecter, centraliser et analyser les logs système et réseau.</p>
         <p class="project-card__desc en">Logging infrastructure to collect, centralize and analyze system and network logs.</p>
         <div class="project-card__tags"><span class="tag">Syslog</span><span class="tag">Logs</span><span class="tag">Linux</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
-      <div class="project-card reveal">
+      <a href="projects/ap8.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-wifi"></i></div>
           <div class="project-card__type">AP8</div>
@@ -506,9 +513,10 @@
         <p class="project-card__desc fr">Configuration de services DHCP et RADIUS pour l'authentification réseau, couplée à la gestion de parc GLPI.</p>
         <p class="project-card__desc en">DHCP and RADIUS services for network authentication, coupled with GLPI asset management.</p>
         <div class="project-card__tags"><span class="tag">DHCP</span><span class="tag">RADIUS</span><span class="tag">GLPI</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
-      <div class="project-card reveal">
+      <a href="projects/ap9.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-clone"></i></div>
           <div class="project-card__type">AP9</div>
@@ -517,9 +525,10 @@
         <p class="project-card__desc fr">Solutions de haute disponibilité sous Windows Server : clustering, réplication et basculement automatique.</p>
         <p class="project-card__desc en">Windows Server high availability: clustering, replication and automatic failover.</p>
         <div class="project-card__tags"><span class="tag">Clustering</span><span class="tag">Failover</span><span class="tag">Windows Server</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
-      <div class="project-card reveal">
+      <a href="projects/ap10.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-arrows-rotate"></i></div>
           <div class="project-card__type">AP10</div>
@@ -528,9 +537,10 @@
         <p class="project-card__desc fr">Réplication de données, répartiteur de charge HAProxy et service Heartbeat pour la haute disponibilité.</p>
         <p class="project-card__desc en">Data replication, HAProxy load balancer and Heartbeat service for high availability.</p>
         <div class="project-card__tags"><span class="tag">HAProxy</span><span class="tag">Heartbeat</span><span class="tag">Load Balancing</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
-      <div class="project-card reveal">
+      <a href="projects/ap11.html" class="project-card glass reveal">
         <div class="project-card__header">
           <div class="project-card__icon"><i class="fas fa-shield-halved"></i></div>
           <div class="project-card__type">AP11</div>
@@ -539,7 +549,8 @@
         <p class="project-card__desc fr">Mise en place de dispositifs de sécurité réseau : pare-feu, filtrage, segmentation et politiques d'accès.</p>
         <p class="project-card__desc en">Network security devices: firewalls, filtering, segmentation and access policies.</p>
         <div class="project-card__tags"><span class="tag">Firewall</span><span class="tag">Filtering</span><span class="tag">Security</span></div>
-      </div>
+        <div class="project-card__dl"><i class="fas fa-arrow-right"></i> <span class="fr">Voir le projet</span><span class="en">View project</span></div>
+      </a>
 
     </div>
   </div>
@@ -664,6 +675,6 @@
   </div>
 </footer>
 
-<script src="js/scripts.js?v=2"></script>
+<script src="js/scripts.js?v=3"></script>
 </body>
 </html>

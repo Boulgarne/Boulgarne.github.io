@@ -1,6 +1,125 @@
-/* Zakaria Boulgarne — Portfolio */
+/* Zakaria Boulgarne — Portfolio — Interactive Background */
 
 (function () {
+  // ---- Interactive glow background ----
+  const canvas = document.getElementById('glow-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    let mouseX = -500, mouseY = -500;
+    let targetX = -500, targetY = -500;
+    let hue = 145; // green
+    const particles = [];
+    const PARTICLE_COUNT = 60;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.5 + 0.1;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        const dx = this.x - mouseX;
+        const dy = this.y - mouseY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 200) {
+          this.opacity = Math.min(0.8, this.opacity + 0.02);
+          this.size = Math.min(3.5, this.size + 0.02);
+        } else {
+          this.opacity = Math.max(0.1, this.opacity - 0.005);
+          this.size = Math.max(0.5, this.size - 0.01);
+        }
+        if (this.x < 0 || this.x > w) this.speedX *= -1;
+        if (this.y < 0 || this.y > h) this.speedY *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${hue}, 90%, 65%, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles.length = 0;
+      for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+    }
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `hsla(${hue}, 80%, 55%, ${0.08 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+
+      // Smooth mouse follow
+      targetX += (mouseX - targetX) * 0.08;
+      targetY += (mouseY - targetY) * 0.08;
+
+      // Main glow
+      const g1 = ctx.createRadialGradient(targetX, targetY, 0, targetX, targetY, 350);
+      g1.addColorStop(0, `hsla(${hue}, 100%, 55%, 0.12)`);
+      g1.addColorStop(0.4, `hsla(${hue}, 90%, 45%, 0.04)`);
+      g1.addColorStop(1, 'transparent');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w, h);
+
+      // Secondary glow
+      const g2 = ctx.createRadialGradient(targetX, targetY, 0, targetX, targetY, 150);
+      g2.addColorStop(0, `hsla(${hue}, 100%, 70%, 0.08)`);
+      g2.addColorStop(1, 'transparent');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, w, h);
+
+      // Particles
+      particles.forEach(p => { p.update(); p.draw(); });
+      drawConnections();
+
+      if (!prefersReduced) requestAnimationFrame(animate);
+    }
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY + window.scrollY;
+    });
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('a, button, .nav, .lang-toggle, .project-card')) return;
+      hue = (hue + 60) % 360; // cycle colors
+    });
+
+    resize();
+    initParticles();
+    if (!prefersReduced) animate();
+    window.addEventListener('resize', () => { resize(); initParticles(); });
+  }
+
   // ---- Navbar scroll ----
   const nav = document.getElementById('mainNav');
   if (nav) {
@@ -22,13 +141,10 @@
   // ---- Language toggle ----
   const langBtn = document.getElementById('langToggle');
   if (langBtn) {
-    const saved = localStorage.getItem('lang');
-    if (saved === 'en') document.body.classList.add('lang-en');
-
+    if (localStorage.getItem('lang') === 'en') document.body.classList.add('lang-en');
     langBtn.addEventListener('click', () => {
       document.body.classList.toggle('lang-en');
-      const isEn = document.body.classList.contains('lang-en');
-      localStorage.setItem('lang', isEn ? 'en' : 'fr');
+      localStorage.setItem('lang', document.body.classList.contains('lang-en') ? 'en' : 'fr');
       startTyping();
     });
   }
@@ -49,125 +165,46 @@
     'Active Directory & DNS',
     'IT Support & Maintenance'
   ];
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let deleting = false;
-  let typingTimeout;
+  let phraseIndex = 0, charIndex = 0, deleting = false, typingTimeout;
 
   function startTyping() {
     clearTimeout(typingTimeout);
     if (!typedEl) return;
     typedEl.textContent = '';
-    phraseIndex = 0;
-    charIndex = 0;
-    deleting = false;
+    phraseIndex = 0; charIndex = 0; deleting = false;
     typeStep();
   }
 
   function typeStep() {
     if (!typedEl) return;
-    const isEn = document.body.classList.contains('lang-en');
-    const phrases = isEn ? phrasesEN : phrasesFR;
+    const phrases = document.body.classList.contains('lang-en') ? phrasesEN : phrasesFR;
     const current = phrases[phraseIndex % phrases.length];
-
     if (!deleting) {
       typedEl.textContent = current.slice(0, charIndex + 1);
       charIndex++;
-      if (charIndex >= current.length) {
-        deleting = true;
-        typingTimeout = setTimeout(typeStep, 2000);
-        return;
-      }
-      typingTimeout = setTimeout(typeStep, 55);
+      if (charIndex >= current.length) { deleting = true; typingTimeout = setTimeout(typeStep, 2000); return; }
+      typingTimeout = setTimeout(typeStep, 50);
     } else {
       typedEl.textContent = current.slice(0, charIndex - 1);
       charIndex--;
-      if (charIndex <= 0) {
-        deleting = false;
-        phraseIndex++;
-        typingTimeout = setTimeout(typeStep, 400);
-        return;
-      }
-      typingTimeout = setTimeout(typeStep, 30);
+      if (charIndex <= 0) { deleting = false; phraseIndex++; typingTimeout = setTimeout(typeStep, 400); return; }
+      typingTimeout = setTimeout(typeStep, 25);
     }
   }
 
-  if (typedEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    startTyping();
-  } else if (typedEl) {
-    typedEl.textContent = phrasesFR[0];
-  }
+  const prefersReducedTyping = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typedEl && !prefersReducedTyping) startTyping();
+  else if (typedEl) typedEl.textContent = phrasesFR[0];
 
   // ---- Scroll reveal ----
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }),
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
-    reveals.forEach(el => observer.observe(el));
+    reveals.forEach(el => obs.observe(el));
   } else {
     reveals.forEach(el => el.classList.add('visible'));
-  }
-
-  // ---- Network canvas ----
-  const canvas = document.getElementById('network-canvas');
-  if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const ctx = canvas.getContext('2d');
-    let w, h, nodes;
-    const LINK = 140;
-    const COL = '59, 130, 246';
-
-    function resize() {
-      const r = canvas.parentElement.getBoundingClientRect();
-      w = canvas.width = r.width;
-      h = canvas.height = r.height;
-    }
-
-    function makeNodes() {
-      const count = Math.max(25, Math.min(60, Math.floor((w * h) / 25000)));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-        r: Math.random() * 1.4 + 0.6
-      }));
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < LINK) {
-            ctx.strokeStyle = `rgba(${COL}, ${0.12 * (1 - dist / LINK)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      nodes.forEach(n => {
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${COL}, 0.7)`;
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fill();
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-      });
-      requestAnimationFrame(draw);
-    }
-
-    resize();
-    makeNodes();
-    draw();
-    window.addEventListener('resize', () => { resize(); makeNodes(); });
   }
 })();
